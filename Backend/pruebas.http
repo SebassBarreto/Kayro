@@ -208,3 +208,100 @@ GET {{base}}/contenidos/duracion-mayor-promedio
 
 ### GET subconsulta: obras sin ninguna reseña (R3)
 GET {{base}}/contenidos/sin-resenas
+
+
+# ============================================================
+# RESEÑAS
+# ============================================================
+
+### GET todas las reseñas
+GET {{base}}/resenas
+
+### GET reseña por id
+GET {{base}}/resenas/1
+
+### POST publicar reseña (F2)
+POST {{base}}/resenas
+Content-Type: application/json
+
+{
+  "idUsuario": 2,
+  "idContenido": 1,
+  "calificacion": 4,
+  "comentario": "Muy buena trama."
+}
+
+### POST reseña duplicada usuario/contenido (espera 409 - RN-04)
+POST {{base}}/resenas
+Content-Type: application/json
+
+{
+  "idUsuario": 1,
+  "idContenido": 1,
+  "calificacion": 3,
+  "comentario": "Segunda reseña (no debe guardarse)."
+}
+
+### POST reseña con calificación inválida (espera 400 - RN-03)
+POST {{base}}/resenas
+Content-Type: application/json
+
+{
+  "idUsuario": 4,
+  "idContenido": 2,
+  "calificacion": 6,
+  "comentario": "Calificación fuera de rango."
+}
+
+### PUT actualizar reseña
+PUT {{base}}/resenas/1
+Content-Type: application/json
+
+{
+  "calificacion": 5,
+  "comentario": "Reconsidero: una obra maestra absoluta."
+}
+
+### DELETE reseña con auditoría (F3 - transaccional)
+DELETE {{base}}/resenas/5
+
+# ============================================================
+# LISTAS DE REPRODUCCIÓN
+# ============================================================
+
+### GET todas las listas
+GET {{base}}/listas
+
+### GET lista por id (con sus obras)
+GET {{base}}/listas/1
+
+### POST crear lista
+POST {{base}}/listas
+Content-Type: application/json
+
+{
+  "idUsuario": 1,
+  "nombre": "Top Thrillers",
+  "descripcion": "Thrillers que no puedo dejar de ver"
+}
+
+### PUT actualizar lista
+PUT {{base}}/listas/1
+Content-Type: application/json
+
+{
+  "nombre": "Favoritas Sci-Fi",
+  "descripcion": "Mis películas de ciencia ficción preferidas actualizado"
+}
+
+### DELETE lista (204)
+DELETE {{base}}/listas/4
+
+### POST agregar obra a lista
+POST {{base}}/listas/1/contenidos/4
+
+### POST agregar obra duplicada (espera 409)
+POST {{base}}/listas/1/contenidos/1
+
+### DELETE quitar obra de lista
+DELETE {{base}}/listas/1/contenidos/4
