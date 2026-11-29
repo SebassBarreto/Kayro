@@ -305,3 +305,23 @@ POST {{base}}/listas/1/contenidos/1
 
 ### DELETE quitar obra de lista
 DELETE {{base}}/listas/1/contenidos/4
+
+
+# ============================================================
+# REPORTES (vistas SQL - R4 / F6)
+# ============================================================
+
+### GET ranking top 10 por calificación promedio (vista v_ranking_contenidos)
+GET {{base}}/reportes/ranking
+
+### GET ranking con límite personalizado
+GET {{base}}/reportes/ranking?limite=5
+
+### GET tendencias mensuales sin filtro (vista v_tendencias_mensuales)
+GET {{base}}/reportes/tendencias
+
+### GET tendencias filtrando por período
+GET {{base}}/reportes/tendencias?desde=2026-03-01&hasta=2026-04-30
+
+### GET historial de auditoría de reseñas eliminadas
+GET {{base}}/reportes/auditoria
