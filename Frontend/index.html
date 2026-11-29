@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAYRO – Gestión Audiovisual</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-brand">
+      <span class="header-logo">🎬</span>
+      <span class="header-title">KAYRO</span>
+      <span class="header-sub">Gestión Audiovisual</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="catalogo">📋 Catálogo</button>
+      <button class="tab-btn" data-tab="contenidos">🎞️ Contenidos</button>
+      <button class="tab-btn" data-tab="usuarios">👥 Usuarios</button>
+      <button class="tab-btn" data-tab="resenas">⭐ Reseñas</button>
+      <button class="tab-btn" data-tab="listas">📂 Listas</button>
+      <button class="tab-btn" data-tab="generos">🏷️ Géneros</button>
+      <button class="tab-btn" data-tab="directores">🎬 Directores</button>
+      <button class="tab-btn" data-tab="reportes">📊 Reportes</button>
+    </nav>
+  </header>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast-container"></div>
+
+  <main class="main-content">
+
+    <!-- ========== TAB: CATÁLOGO ========== -->
+    <section id="tab-catalogo" class="tab-pane active">
+      <div class="section-header">
+        <h2>Catálogo de Contenidos</h2>
+      </div>
+      <div class="filter-panel">
+        <input type="text" id="f-titulo" placeholder="Título..." />
+        <select id="f-tipo">
+          <option value="">Todos los tipos</option>
+          <option value="Película">Película</option>
+          <option value="Serie">Serie</option>
+          <option value="Documental">Documental</option>
+        </select>
+        <select id="f-genero"><option value="">Todos los géneros</option></select>
+        <select id="f-director"><option value="">Todos los directores</option></select>
+        <input type="number" id="f-anio" placeholder="Año..." min="1900" max="2099" />
+        <div class="filter-actions">
+          <button class="btn btn-primary" onclick="buscarContenidos()">🔍 Buscar</button>
+          <button class="btn btn-secondary" onclick="cargarTodosContenidos()">↺ Todos</button>
+          <button class="btn btn-info" onclick="contenidosDuracionMayorPromedio()">⏱ Duración &gt; Promedio</button>
+          <button class="btn btn-info" onclick="contenidosSinResenas()">🚫 Sin Reseñas</button>
+        </div>
+      </div>
+      <div id="catalogo-resultado"></div>
+    </section>
+
+    <!-- ========== TAB: CONTENIDOS ========== -->
+    <section id="tab-contenidos" class="tab-pane">
+      <div class="section-header">
+        <h2>Gestión de Contenidos</h2>
+        <small class="badge badge-warning">⚡ Transacción F1 — incluye géneros y directores</small>
+      </div>
+
+      <div class="form-card">
+        <h3 id="form-contenido-title">Crear Nuevo Contenido</h3>
+        <input type="hidden" id="contenido-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Título *</label>
+            <input type="text" id="c-titulo" placeholder="Título de la obra" />
+          </div>
+          <div class="form-group">
+            <label>Tipo *</label>
+            <select id="c-tipo">
+              <option value="">Seleccionar...</option>
+              <option value="Película">Película</option>
+              <option value="Serie">Serie</option>
+              <option value="Documental">Documental</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Año de lanzamiento *</label>
+            <input type="number" id="c-anio" placeholder="2024" min="1900" max="2099" />
+          </div>
+          <div class="form-group">
+            <label>Duración (min)</label>
+            <input type="number" id="c-duracion" placeholder="120" min="1" />
+          </div>
+          <div class="form-group full-width">
+            <label>Sinopsis</label>
+            <textarea id="c-sinopsis" rows="3" placeholder="Descripción breve..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Géneros</label>
+            <div id="c-generos-checks" class="check-group"></div>
+          </div>
+          <div class="form-group">
+            <label>Directores</label>
+            <div id="c-directores-checks" class="check-group"></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-success" onclick="submitContenido()">💾 Guardar</button>
+          <button class="btn btn-secondary" onclick="resetContenidoForm()">✕ Cancelar</button>
+        </div>
+        <div class="demo-panel">
+          <strong>🧪 Demo F1 — Fallo de transacción:</strong>
+          <button class="btn btn-danger btn-sm" onclick="demoTransaccionFallida()">Probar con director ID=9999 (rollback)</button>
+          <span class="demo-hint">Verifica que la obra NO aparezca en el catálogo después del error.</span>
+        </div>
+      </div>
+
+      <h3>Contenidos registrados</h3>
+      <div id="contenidos-lista"></div>
+    </section>
+
+    <!-- ========== TAB: USUARIOS ========== -->
+    <section id="tab-usuarios" class="tab-pane">
+      <div class="section-header"><h2>Usuarios</h2></div>
+      <div class="two-col">
+        <div>
+          <div class="form-card">
+            <h3 id="form-usuario-title">Crear Usuario</h3>
+            <input type="hidden" id="usuario-id" />
+            <div class="form-group">
+              <label>Nombre *</label>
+              <input type="text" id="u-nombre" placeholder="Nombre completo" />
+            </div>
+            <div class="form-group">
+              <label>Correo electrónico *</label>
+              <input type="email" id="u-correo" placeholder="usuario@ejemplo.com" />
+            </div>
+            <div class="form-group">
+              <label>Contraseña *</label>
+              <input type="password" id="u-contrasena" placeholder="••••••••" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-success" onclick="submitUsuario()">💾 Guardar</button>
+              <button class="btn btn-secondary" onclick="resetUsuarioForm()">✕ Cancelar</button>
+            </div>
+          </div>
+        </div>
+        <div id="usuarios-lista"></div>
+      </div>
+
+      <!-- Panel de preferencias y favoritos -->
+      <div id="usuario-panel" class="user-panel hidden">
+        <div class="section-header">
+          <h3 id="user-panel-title">Panel de usuario</h3>
+          <button class="btn btn-secondary btn-sm" onclick="cerrarUserPanel()">✕ Cerrar</button>
+        </div>
+        <div class="two-col">
+          <div>
+            <h4>🏷️ Géneros Preferidos</h4>
+            <div id="u-generos-checks" class="check-group"></div>
+            <button class="btn btn-primary btn-sm" onclick="guardarPreferencias()">Guardar preferencias</button>
+          </div>
+          <div>
+            <h4>❤️ Favoritos</h4>
+            <div id="u-favoritos-lista"></div>
+            <div class="form-group" style="margin-top:0.5rem;">
+              <label>Agregar favorito</label>
+              <select id="u-favorito-select"><option value="">Seleccionar obra...</option></select>
+              <button class="btn btn-success btn-sm" onclick="marcarFavorito()">+ Marcar favorito</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: RESEÑAS ========== -->
+    <section id="tab-resenas" class="tab-pane">
+      <div class="section-header"><h2>Reseñas</h2></div>
+      <div class="two-col">
+        <div>
+          <div class="form-card">
+            <h3 id="form-resena-title">Nueva Reseña</h3>
+            <input type="hidden" id="resena-id" />
+            <div class="form-group">
+              <label>Usuario *</label>
+              <select id="r-usuario"><option value="">Seleccionar...</option></select>
+            </div>
+            <div class="form-group">
+              <label>Contenido *</label>
+              <select id="r-contenido"><option value="">Seleccionar...</option></select>
+            </div>
+            <div class="form-group">
+              <label>Calificación *</label>
+              <div class="star-rating" id="star-rating">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <input type="hidden" id="r-calificacion" value="0" />
+            </div>
+            <div class="form-group">
+              <label>Comentario</label>
+              <textarea id="r-comentario" rows="3" placeholder="Tu opinión..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-success" onclick="submitResena()">💾 Publicar</button>
+              <button class="btn btn-secondary" onclick="resetResenaForm()">✕ Cancelar</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="filter-panel">
+            <select id="filtro-resena-contenido" onchange="cargarResenas()">
+              <option value="">Todas las reseñas</option>
+            </select>
+          </div>
+          <div id="resenas-lista"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: LISTAS ========== -->
+    <section id="tab-listas" class="tab-pane">
+      <div class="section-header"><h2>Listas de Reproducción</h2></div>
+      <div class="two-col">
+        <div>
+          <div class="form-card">
+            <h3>Nueva Lista</h3>
+            <div class="form-group">
+              <label>Usuario *</label>
+              <select id="l-usuario"><option value="">Seleccionar...</option></select>
+            </div>
+            <div class="form-group">
+              <label>Nombre *</label>
+              <input type="text" id="l-nombre" placeholder="Nombre de la lista" />
+            </div>
+            <div class="form-group">
+              <label>Descripción</label>
+              <textarea id="l-descripcion" rows="2" placeholder="Descripción opcional..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-success" onclick="submitLista()">💾 Crear</button>
+            </div>
+          </div>
+        </div>
+        <div id="listas-lista"></div>
+      </div>
+
+      <div id="lista-detalle" class="hidden">
+        <div class="section-header">
+          <h3 id="lista-detalle-title">Contenidos de la lista</h3>
+          <button class="btn btn-secondary btn-sm" onclick="cerrarListaDetalle()">✕ Cerrar</button>
+        </div>
+        <div class="form-group">
+          <label>Agregar obra a la lista</label>
+          <select id="lista-agregar-select"><option value="">Seleccionar obra...</option></select>
+          <button class="btn btn-success btn-sm" onclick="agregarContenidoALista()">+ Agregar</button>
+        </div>
+        <div id="lista-contenidos"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: GÉNEROS ========== -->
+    <section id="tab-generos" class="tab-pane">
+      <div class="section-header"><h2>Géneros</h2></div>
+      <div class="two-col">
+        <div>
+          <div class="form-card">
+            <h3 id="form-genero-title">Nuevo Género</h3>
+            <input type="hidden" id="genero-id" />
+            <div class="form-group">
+              <label>Nombre del género *</label>
+              <input type="text" id="g-nombre" placeholder="Ej: Ciencia Ficción" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-success" onclick="submitGenero()">💾 Guardar</button>
+              <button class="btn btn-secondary" onclick="resetGeneroForm()">✕ Cancelar</button>
+            </div>
+          </div>
+        </div>
+        <div id="generos-lista"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: DIRECTORES ========== -->
+    <section id="tab-directores" class="tab-pane">
+      <div class="section-header"><h2>Directores</h2></div>
+      <div class="two-col">
+        <div>
+          <div class="form-card">
+            <h3 id="form-director-title">Nuevo Director</h3>
+            <input type="hidden" id="director-id" />
+            <div class="form-group">
+              <label>Nombre del director *</label>
+              <input type="text" id="d-nombre" placeholder="Nombre completo" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-success" onclick="submitDirector()">💾 Guardar</button>
+              <button class="btn btn-secondary" onclick="resetDirectorForm()">✕ Cancelar</button>
+            </div>
+          </div>
+        </div>
+        <div id="directores-lista"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: REPORTES ========== -->
+    <section id="tab-reportes" class="tab-pane">
+      <div class="section-header"><h2>Reportes</h2></div>
+
+      <div class="report-section">
+        <div class="section-header">
+          <h3>🏆 Ranking de Contenidos</h3>
+          <div style="display:flex;gap:.5rem;align-items:center;">
+            <label>Límite:</label>
+            <input type="number" id="ranking-limite" value="10" min="1" max="100" style="width:70px;" />
+            <button class="btn btn-primary btn-sm" onclick="cargarRanking()">Cargar</button>
+          </div>
+        </div>
+        <div id="ranking-tabla"></div>
+      </div>
+
+      <div class="report-section">
+        <div class="section-header">
+          <h3>📈 Tendencias Mensuales</h3>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+            <label>Desde:</label>
+            <input type="date" id="tend-desde" />
+            <label>Hasta:</label>
+            <input type="date" id="tend-hasta" />
+            <button class="btn btn-primary btn-sm" onclick="cargarTendencias()">Cargar</button>
+          </div>
+        </div>
+        <div id="tendencias-tabla"></div>
+      </div>
+
+      <div class="report-section">
+        <div class="section-header">
+          <h3>🗒️ Auditoría de Reseñas Eliminadas</h3>
+          <button class="btn btn-primary btn-sm" onclick="cargarAuditoria()">Cargar</button>
+        </div>
+        <div id="auditoria-tabla"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
