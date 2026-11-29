@@ -46,7 +46,7 @@ Bases de Datos · Grupo 020-85 · Universidad Distrital Francisco José de Calda
 
 ## Diagrama ER
 
-![Diagrama ER de KAYRO](docs/ERD kayro.png)
+![Diagrama ER de KAYRO](docs/ERD_kayro.png)
 
 12 tablas: `usuarios`, `contenidos`, `generos`, `directores`, `resenas`, `favoritos`, `listas_reproduccion`, `contenido_genero`, `contenido_director`, `lista_contenido`, `usuario_genero` y `auditoria_resenas`.
 
