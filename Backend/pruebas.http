@@ -1,4 +1,4 @@
-### KAYRO — pruebas de endpoints
+### KAYRO — pruebas de endpoints (generos, directores, usuarios, favoritos)
 ### Base URL
 @base = http://localhost:8080
 
@@ -65,3 +65,72 @@ DELETE {{base}}/directores/5
 
 ### DELETE director inexistente (espera 404)
 DELETE {{base}}/directores/9999
+
+
+# ============================================================
+# USUARIOS
+# ============================================================
+
+### GET todos los usuarios
+GET {{base}}/usuarios
+
+### GET usuario por id
+GET {{base}}/usuarios/1
+
+### POST crear usuario
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Carlos Pérez",
+  "correoElectronico": "carlos@kayro.com",
+  "contrasena": "clave123"
+}
+
+### POST usuario con correo duplicado (espera 409)
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Carlos Copia",
+  "correoElectronico": "miguel@kayro.com",
+  "contrasena": "clave123"
+}
+
+### PUT actualizar usuario
+PUT {{base}}/usuarios/1
+Content-Type: application/json
+
+{
+  "nombre": "Miguel Guillén Actualizado",
+  "correoElectronico": "miguel@kayro.com",
+  "contrasena": "hash123"
+}
+
+### DELETE usuario (204 si ok)
+DELETE {{base}}/usuarios/6
+
+### GET géneros preferidos de un usuario
+GET {{base}}/usuarios/1/generos
+
+### PUT reemplazar géneros preferidos de un usuario
+PUT {{base}}/usuarios/1/generos
+Content-Type: application/json
+
+[1, 3]
+
+# ============================================================
+# FAVORITOS
+# ============================================================
+
+### GET favoritos de un usuario
+GET {{base}}/usuarios/1/favoritos
+
+### POST marcar favorito
+POST {{base}}/usuarios/1/favoritos/2
+
+### POST marcar favorito repetido (espera 409)
+POST {{base}}/usuarios/1/favoritos/1
+
+### DELETE desmarcar favorito
+DELETE {{base}}/usuarios/1/favoritos/2
