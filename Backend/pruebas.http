@@ -1,0 +1,67 @@
+### KAYRO — pruebas de endpoints
+### Base URL
+@base = http://localhost:8080
+
+# ============================================================
+# GENEROS
+# ============================================================
+
+### GET todos los géneros
+GET {{base}}/generos
+
+### GET género por id
+GET {{base}}/generos/1
+
+### POST crear género
+POST {{base}}/generos
+Content-Type: application/json
+
+{
+  "nombreGenero": "Animación"
+}
+
+### PUT actualizar género
+PUT {{base}}/generos/1
+Content-Type: application/json
+
+{
+  "nombreGenero": "Ciencia Ficción"
+}
+
+### DELETE eliminar género (204 si ok, 409 si tiene obras)
+DELETE {{base}}/generos/5
+
+### DELETE género inexistente (espera 404)
+DELETE {{base}}/generos/9999
+
+# ============================================================
+# DIRECTORES
+# ============================================================
+
+### GET todos los directores
+GET {{base}}/directores
+
+### GET director por id
+GET {{base}}/directores/1
+
+### POST crear director
+POST {{base}}/directores
+Content-Type: application/json
+
+{
+  "nombreDirector": "Steven Spielberg"
+}
+
+### PUT actualizar director
+PUT {{base}}/directores/1
+Content-Type: application/json
+
+{
+  "nombreDirector": "Christopher Nolan"
+}
+
+### DELETE eliminar director (204 si ok, 409 si tiene obras)
+DELETE {{base}}/directores/5
+
+### DELETE director inexistente (espera 404)
+DELETE {{base}}/directores/9999
