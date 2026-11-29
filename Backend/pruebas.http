@@ -134,3 +134,77 @@ POST {{base}}/usuarios/1/favoritos/1
 
 ### DELETE desmarcar favorito
 DELETE {{base}}/usuarios/1/favoritos/2
+
+
+# ============================================================
+# CONTENIDOS
+# ============================================================
+
+### GET todos los contenidos
+GET {{base}}/contenidos
+
+### GET contenido por id (con géneros y directores)
+GET {{base}}/contenidos/1
+
+### POST crear contenido con géneros y directores (F1 - transaccional)
+POST {{base}}/contenidos
+Content-Type: application/json
+
+{
+  "titulo": "Dune: Parte Dos",
+  "tipo": "Película",
+  "anioLanzamiento": 2024,
+  "sinopsis": "Paul Atreides se une a los Fremen para buscar venganza.",
+  "duracionMin": 166,
+  "generosIds": [1, 3],
+  "directoresIds": [4]
+}
+
+### POST crear contenido con director inexistente (espera rollback - 400/409)
+POST {{base}}/contenidos
+Content-Type: application/json
+
+{
+  "titulo": "Obra Fallida",
+  "tipo": "Película",
+  "anioLanzamiento": 2024,
+  "sinopsis": "Esta no debe quedar guardada.",
+  "duracionMin": 90,
+  "generosIds": [1],
+  "directoresIds": [9999]
+}
+
+### PUT actualizar contenido
+PUT {{base}}/contenidos/1
+Content-Type: application/json
+
+{
+  "titulo": "Inception",
+  "tipo": "Película",
+  "anioLanzamiento": 2010,
+  "sinopsis": "Un ladrón que roba secretos corporativos a través de los sueños.",
+  "duracionMin": 148,
+  "generosIds": [1, 3],
+  "directoresIds": [1]
+}
+
+### DELETE contenido sin reseñas (204)
+DELETE {{base}}/contenidos/5
+
+### DELETE contenido con reseñas (espera 409 - RN-07)
+DELETE {{base}}/contenidos/1
+
+### GET buscar por título
+GET {{base}}/contenidos/buscar?titulo=inter
+
+### GET buscar por tipo
+GET {{base}}/contenidos/buscar?tipo=Película
+
+### GET buscar por género
+GET {{base}}/contenidos/buscar?genero=1
+
+### GET subconsulta: obras con duración mayor al promedio (R3)
+GET {{base}}/contenidos/duracion-mayor-promedio
+
+### GET subconsulta: obras sin ninguna reseña (R3)
+GET {{base}}/contenidos/sin-resenas
