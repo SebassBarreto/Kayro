@@ -21,7 +21,7 @@ SELECT
 FROM contenidos c
          JOIN resenas r ON r.id_contenido = c.id_contenido
 GROUP BY c.id_contenido, c.titulo, c.tipo
-HAVING COUNT(r.id_resena) >= 5
+HAVING COUNT(r.id_resena) >= 1
 ORDER BY promedio_calificacion DESC, total_resenas DESC;
 
 -- ---------------------------------------------------------------------

@@ -48,8 +48,8 @@ async function activarTab(tab, pushHistory = true) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
 
-  if (pushHistory && window.location.pathname !== `/${tab}`) {
-    history.pushState({ tab }, '', `/${tab}`);
+  if (pushHistory && window.location.hash !== `#/${tab}`) {
+    history.pushState({ tab }, '', `#/${tab}`);
   }
 
   // Refresca el estado antes de cargar el tab (mantiene datos frescos)
@@ -57,14 +57,17 @@ async function activarTab(tab, pushHistory = true) {
   if (TAB_LOADERS[tab]) TAB_LOADERS[tab]();
 }
 
+function getTabFromHash() {
+  return window.location.hash.replace(/^#\/?/, '') || 'catalogo';
+}
+
 function initNav() {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => activarTab(btn.dataset.tab, true));
   });
 
-  window.addEventListener('popstate', () => {
-    const tab = window.location.pathname.replace(/^\/+/, '') || 'catalogo';
-    activarTab(tab, false);
+  window.addEventListener('hashchange', () => {
+    activarTab(getTabFromHash(), false);
   });
 }
 
@@ -140,9 +143,9 @@ async function init() {
   initEventDelegation();
   initNav();
 
-  // Carga inicial: detecta ruta URL o usa Catálogo por defecto
-  const initialTab = window.location.pathname.replace(/^\/+/, '') || 'catalogo';
-  await activarTab(initialTab, initialTab === 'catalogo' && window.location.pathname === '/');
+  // Carga inicial: detecta ruta hash o usa Catálogo por defecto
+  const initialTab = getTabFromHash();
+  await activarTab(initialTab, !window.location.hash);
 }
 
 init();

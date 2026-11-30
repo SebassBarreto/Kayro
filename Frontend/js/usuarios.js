@@ -145,12 +145,15 @@ async function renderFavoritos(id) {
   try {
     const favs = await api(`/usuarios/${id}/favoritos`);
     if (!favs.length) { el.innerHTML = empty('Sin favoritos.'); return; }
-    el.innerHTML = favs.map(c =>
-      `<div class="fav-row">
-        <span>${escapeHtml(c.titulo)} <span class="badge badge-info">${escapeHtml(c.tipo)}</span></span>
-        <button class="btn btn-danger btn-sm" data-action="desmarcar-favorito" data-id="${(c.idContenido ?? (c.idContenido ?? c.id))}">✕</button>
-      </div>`
-    ).join('');
+    el.innerHTML = favs.map(f => {
+      const c = findContenido(f.idContenido);
+      const titulo = c ? c.titulo : `Contenido #${f.idContenido}`;
+      const tipo   = c ? `<span class="badge badge-info">${escapeHtml(c.tipo)}</span>` : '';
+      return `<div class="fav-row">
+        <span>${escapeHtml(titulo)} ${tipo}</span>
+        <button class="btn btn-danger btn-sm" data-action="desmarcar-favorito" data-id="${f.idContenido}">✕</button>
+      </div>`;
+    }).join('');
   } catch (e) {
     el.innerHTML = errorBlock(e.mensaje);
   }
