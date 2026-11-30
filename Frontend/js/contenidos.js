@@ -61,20 +61,23 @@ function buildBody() {
   const generosIds    = getChecked('c-generos-checks');
   const directoresIds = getChecked('c-directores-checks');
 
-  if (!titulo || !tipo || !anio) {
-    toast('Título, tipo y año son obligatorios', 'error');
-    return null;
-  }
+  if (!titulo) { toast('El título es obligatorio', 'error'); return null; }
+  if (!tipo) { toast('El tipo de contenido es obligatorio', 'error'); return null; }
+  if (!anio || anio < 1900 || anio > 2099) { toast('El año de lanzamiento es obligatorio (1900 - 2099)', 'error'); return null; }
+  if (!duracion || duracion <= 0) { toast('La duración (en minutos) es obligatoria', 'error'); return null; }
+  if (!sinopsis) { toast('La sinopsis es obligatoria', 'error'); return null; }
+  if (!generosIds.length) { toast('Debes seleccionar al menos un género', 'error'); return null; }
+  if (!directoresIds.length) { toast('Debes seleccionar al menos un director', 'error'); return null; }
   return { titulo, tipo, anioLanzamiento: anio, sinopsis, duracionMin: duracion, generosIds, directoresIds };
 }
 
 export async function submitContenido() {
-  const id   = document.getElementById('contenido-id').value;
+  const id   = document.getElementById('contenido-id').value.trim();
   const body = buildBody();
   if (!body) return;
 
   try {
-    if (id) {
+    if (id && id !== 'undefined' && id !== 'null') {
       await api(`/contenidos/${id}`, { method: 'PUT', body: JSON.stringify(body) });
       toast(`Contenido #${id} actualizado`, 'success');
     } else {
@@ -90,10 +93,20 @@ export async function submitContenido() {
   }
 }
 
+export function abrirFormContenido() {
+  resetForm();
+  document.getElementById('form-contenido-card')?.classList.remove('hidden');
+  document.getElementById('btn-nuevo-contenido')?.classList.add('hidden');
+  document.getElementById('c-titulo')?.focus();
+}
+window.abrirFormContenido = abrirFormContenido;
+
 export async function editarContenido(id) {
   try {
     const c = await api(`/contenidos/${id}`);
-    document.getElementById('contenido-id').value  = id;
+    document.getElementById('form-contenido-card')?.classList.remove('hidden');
+    document.getElementById('btn-nuevo-contenido')?.classList.add('hidden');
+    document.getElementById('contenido-id').value  = c.idContenido ?? id;
     document.getElementById('c-titulo').value       = c.titulo ?? '';
     document.getElementById('c-tipo').value         = c.tipo ?? '';
     document.getElementById('c-anio').value         = c.anioLanzamiento ?? '';
@@ -128,6 +141,8 @@ export function resetForm() {
   document.querySelectorAll('#c-generos-checks input, #c-directores-checks input')
     .forEach(cb => { cb.checked = false; });
   document.getElementById('form-contenido-title').textContent = 'Crear Nuevo Contenido';
+  document.getElementById('form-contenido-card')?.classList.add('hidden');
+  document.getElementById('btn-nuevo-contenido')?.classList.remove('hidden');
 }
 
 // ---- Demo F1: forzar rollback con director inexistente ----

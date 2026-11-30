@@ -61,10 +61,13 @@
     <section id="tab-contenidos" class="tab-pane">
       <div class="section-header">
         <h2>Gestión de Contenidos</h2>
-        <small class="badge badge-warning">⚡ Transacción F1 — incluye géneros y directores</small>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <small class="badge badge-warning">⚡ Transacción F1 — incluye géneros y directores</small>
+          <button id="btn-nuevo-contenido" class="btn btn-primary" onclick="abrirFormContenido()">➕ Publicar nuevo contenido</button>
+        </div>
       </div>
 
-      <div class="form-card">
+      <div id="form-contenido-card" class="form-card hidden">
         <h3 id="form-contenido-title">Crear Nuevo Contenido</h3>
         <input type="hidden" id="contenido-id" />
         <div class="form-grid">
@@ -86,19 +89,19 @@
             <input type="number" id="c-anio" placeholder="2024" min="1900" max="2099" />
           </div>
           <div class="form-group">
-            <label>Duración (min)</label>
+            <label>Duración (min) *</label>
             <input type="number" id="c-duracion" placeholder="120" min="1" />
           </div>
           <div class="form-group full-width">
-            <label>Sinopsis</label>
+            <label>Sinopsis *</label>
             <textarea id="c-sinopsis" rows="3" placeholder="Descripción breve..."></textarea>
           </div>
           <div class="form-group">
-            <label>Géneros</label>
+            <label>Géneros *</label>
             <div id="c-generos-checks" class="check-group"></div>
           </div>
           <div class="form-group">
-            <label>Directores</label>
+            <label>Directores *</label>
             <div id="c-directores-checks" class="check-group"></div>
           </div>
         </div>
