@@ -95,10 +95,10 @@ export function setChecked(containerId, ids) {
 
 // ---- Helpers de búsqueda en caché ----
 
-export function findGenero(id)    { return state.generos.find(g => g.id === id); }
-export function findDirector(id)  { return state.directores.find(d => d.id === id); }
-export function findUsuario(id)   { return state.usuarios.find(u => u.id === id); }
-export function findContenido(id) { return state.contenidos.find(c => c.id === id); }
+export function findGenero(id)    { return state.generos.find(g => (g.idGenero ?? g.id) === id); }
+export function findDirector(id)  { return state.directores.find(d => (d.idDirector ?? d.id) === id); }
+export function findUsuario(id)   { return state.usuarios.find(u => (u.idUsuario ?? u.id) === id); }
+export function findContenido(id) { return state.contenidos.find(c => (c.idContenido ?? c.id) === id); }
 
 /**
  * Recarga sólo contenidos (usado después de CREATE/DELETE en esa entidad).
