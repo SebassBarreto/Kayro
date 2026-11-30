@@ -12,6 +12,8 @@ function tablaContenidos(items, titulo) {
   if (!items?.length)
     return `<h4 class="section-label">${escapeHtml(titulo)}</h4>` + empty('No hay contenidos.');
 
+  const sorted = [...items].sort((a, b) => (a.idContenido ?? a.id) - (b.idContenido ?? b.id));
+
   return `
     <h4 class="section-label">${escapeHtml(titulo)}</h4>
     <div class="table-wrap">
@@ -20,7 +22,7 @@ function tablaContenidos(items, titulo) {
         <th>ID</th><th>Título</th><th>Tipo</th><th>Año</th><th>Duración</th><th>Sinopsis</th>
       </tr></thead>
       <tbody>
-        ${items.map(c => `
+        ${sorted.map(c => `
           <tr>
             <td>${c.idContenido ?? c.id}</td>
             <td><strong>${escapeHtml(c.titulo)}</strong></td>
