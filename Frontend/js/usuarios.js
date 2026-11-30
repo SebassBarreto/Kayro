@@ -4,7 +4,7 @@
 
 import { api } from './api.js';
 import { toast, loading, empty, errorBlock, escapeHtml, prependError } from './utils.js';
-import { state, renderChecks, getChecked, setChecked, fillSelect } from './state.js';
+import { state, renderChecks, getChecked, setChecked, fillSelect, findContenido } from './state.js';
 
 // ID del usuario cuyo panel está abierto
 let usuarioActivoId = null;
