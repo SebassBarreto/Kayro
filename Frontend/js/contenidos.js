@@ -28,7 +28,7 @@ function tablaContenidos(data) {
     </tr></thead>
     <tbody>
       ${data.map(c => `<tr>
-        <td>${c.id}</td>
+        <td>${c.idContenido ?? c.id}</td>
         <td><strong>${escapeHtml(c.titulo)}</strong></td>
         <td><span class="badge badge-info">${escapeHtml(c.tipo)}</span></td>
         <td>${c.anioLanzamiento ?? '—'}</td>
@@ -42,8 +42,8 @@ function tablaContenidos(data) {
           return `<span class="chip">${escapeHtml(d?.nombreDirector ?? id)}</span>`;
         }).join('')}</td>
         <td><div class="td-actions">
-          <button class="btn btn-secondary btn-sm" data-action="editar-contenido" data-id="${c.id}">✏️</button>
-          <button class="btn btn-danger btn-sm"    data-action="eliminar-contenido" data-id="${c.id}">🗑</button>
+          <button class="btn btn-secondary btn-sm" data-action="editar-contenido" data-id="${c.idContenido ?? c.id}">✏️</button>
+          <button class="btn btn-danger btn-sm"    data-action="eliminar-contenido" data-id="${c.idContenido ?? c.id}">🗑</button>
         </div></td>
       </tr>`).join('')}
     </tbody>
@@ -79,7 +79,7 @@ export async function submitContenido() {
       toast(`Contenido #${id} actualizado`, 'success');
     } else {
       const created = await api('/contenidos', { method: 'POST', body: JSON.stringify(body) });
-      toast(`Obra "${body.titulo}" creada con ID ${created.id}`, 'success');
+      toast(`Obra "${body.titulo}" creada con ID ${created.idContenido ?? created.id}`, 'success');
     }
     resetForm();
     await cargarContenidosLista();
