@@ -4,7 +4,13 @@
 
 import { api } from './api.js';
 import { escapeHtml, loading, empty, errorBlock } from './utils.js';
-import { state } from './state.js';
+import { state, findGenero, findDirector } from './state.js';
+
+window.toggleSinopsis = function (btn) {
+  const div = btn.previousElementSibling;
+  const expanded = div.classList.toggle('synopsis-clip');
+  btn.textContent = expanded ? 'Ver más' : 'Ver menos';
+};
 
 // ---- Renderizado ----
 
@@ -19,7 +25,7 @@ function tablaContenidos(items, titulo) {
     <div class="table-wrap">
     <table>
       <thead><tr>
-        <th>ID</th><th>Título</th><th>Tipo</th><th>Año</th><th>Duración</th><th>Sinopsis</th>
+        <th>ID</th><th>Título</th><th>Tipo</th><th>Año</th><th>Duración</th><th>Géneros</th><th>Directores</th><th>Sinopsis</th>
       </tr></thead>
       <tbody>
         ${sorted.map(c => `
@@ -29,7 +35,15 @@ function tablaContenidos(items, titulo) {
             <td><span class="badge badge-info">${escapeHtml(c.tipo)}</span></td>
             <td>${c.anioLanzamiento ?? '—'}</td>
             <td>${c.duracionMin ? c.duracionMin + ' min' : '—'}</td>
-            <td><div class="synopsis-clip" title="${escapeHtml(c.sinopsis)}">${escapeHtml(c.sinopsis) || '—'}</div></td>
+            <td>${(c.generosIds ?? []).map(id => {
+              const g = findGenero(id);
+              return `<span class="chip">${escapeHtml(g?.nombreGenero ?? id)}</span>`;
+            }).join('') || '—'}</td>
+            <td>${(c.directoresIds ?? []).map(id => {
+              const d = findDirector(id);
+              return `<span class="chip">${escapeHtml(d?.nombreDirector ?? id)}</span>`;
+            }).join('') || '—'}</td>
+            <td>${c.sinopsis ? `<div class="synopsis-clip" title="${escapeHtml(c.sinopsis)}">${escapeHtml(c.sinopsis)}</div><button type="button" class="btn btn-secondary btn-sm" style="margin-top:.25rem;padding:.1rem .4rem;font-size:.75rem" onclick="toggleSinopsis(this)">Ver más</button>` : '—'}</td>
           </tr>`).join('')}
       </tbody>
     </table>
