@@ -39,6 +39,14 @@ export async function cargarRanking() {
 
 // ---- Tendencias ----
 
+function formatMes(val) {
+  if (!val) return val;
+  const match = String(val).match(/^(\d{4})-(\d{2})/);
+  if (!match) return val;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, 1);
+  return date.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+}
+
 export async function cargarTendencias() {
   const desde = document.getElementById('tend-desde').value;
   const hasta = document.getElementById('tend-hasta').value;
@@ -48,7 +56,8 @@ export async function cargarTendencias() {
   el.innerHTML = loading();
   try {
     const data = await api(`/reportes/tendencias?desde=${desde}&hasta=${hasta}`);
-    el.innerHTML = data?.length ? genericTable(data) : empty('Sin datos en ese rango.');
+    const formatted = data?.map(r => ({ ...r, mes: formatMes(r.mes) }));
+    el.innerHTML = formatted?.length ? genericTable(formatted) : empty('Sin datos en ese rango.');
   } catch (e) {
     el.innerHTML = errorBlock(e.mensaje);
   }
