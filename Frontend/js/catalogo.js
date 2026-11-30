@@ -22,7 +22,7 @@ function tablaContenidos(items, titulo) {
       <tbody>
         ${items.map(c => `
           <tr>
-            <td>${c.id}</td>
+            <td>${c.idContenido ?? c.id}</td>
             <td><strong>${escapeHtml(c.titulo)}</strong></td>
             <td><span class="badge badge-info">${escapeHtml(c.tipo)}</span></td>
             <td>${c.anioLanzamiento ?? '—'}</td>

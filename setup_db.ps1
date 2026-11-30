@@ -5,6 +5,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$env:PGCLIENTENCODING = "UTF8"
 
 # Si no está definida PGPASSWORD, pedirla de forma segura
 if (-not $env:PGPASSWORD) {
