@@ -23,8 +23,8 @@ public class ContenidoController {
     }
 
     @GetMapping
-    public List<Contenido> listar() {
-        return contenidoRepo.findAll();
+    public List<Map<String, Object>> listar() {
+        return contenidoRepo.findAll().stream().map(this::enriquecer).toList();
     }
 
     @GetMapping("/{id}")
