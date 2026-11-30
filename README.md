@@ -25,7 +25,7 @@ Bases de Datos · Grupo 020-85 · Universidad Distrital Francisco José de Calda
    git clone https://github.com/SebassBarreto/Kayro.git
    cd <Kayro>
    ```
-2. Abrir la SQL shell y ejecutar los scripts de `/sql` en orden:
+2. Abrir la SQL shell y ejecutar los scripts de `/sql` en orden (o ejecutar `.\setup_db.ps1` en PowerShell para hacerlo automáticamente):
    ```bash
    psql -U postgres -c "CREATE DATABASE kayro;"
    psql -U postgres -d kayro -f sql/01_schema.sql
@@ -42,7 +42,7 @@ Bases de Datos · Grupo 020-85 · Universidad Distrital Francisco José de Calda
    ```bash
    mvn spring-boot:run
    ```
-   La API queda en `http://localhost:8080` y la interfaz web en 8081, estas se comunican mediande CORS.
+   La API queda en `http://localhost:8080` y la interfaz web en `http://localhost:8081` (puedes levantarla con `python -m http.server 8081` dentro de `/Frontend`), estas se comunican mediante CORS.
 
 ## Diagrama ER
 
@@ -123,7 +123,7 @@ Bases de Datos · Grupo 020-85 · Universidad Distrital Francisco José de Calda
 ### Reportes (vistas)
 | Método | URL | Descripción |
 | --- | --- | --- |
-| GET | /reportes/ranking | Top 10 por calificación promedio con al menos 5 reseñas (vista `v_ranking_contenidos`) |
+| GET | /reportes/ranking | Top 10 por calificación promedio con al menos 1 reseña (vista `v_ranking_contenidos`) |
 | GET | /reportes/tendencias?desde=&hasta= | Obras más favoritas y más reseñadas por mes (vista `v_tendencias_mensuales`) |
 | GET | /reportes/auditoria | Consulta el registro de reseñas eliminadas |
 
