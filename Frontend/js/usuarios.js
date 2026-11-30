@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // js/usuarios.js — Sección: Usuarios (CRUD + preferencias + favoritos)
 // ============================================================
 
@@ -28,13 +28,13 @@ function tablaUsuarios(data) {
     <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Acciones</th></tr></thead>
     <tbody>
       ${data.map(u => `<tr>
-        <td>${u.id}</td>
+        <td>${(u.idUsuario ?? (u.idUsuario ?? u.id))}</td>
         <td><strong>${escapeHtml(u.nombre)}</strong></td>
         <td>${escapeHtml(u.correoElectronico)}</td>
         <td><div class="td-actions">
-          <button class="btn btn-info btn-sm"      data-action="panel-usuario"    data-id="${u.id}">🎛 Panel</button>
-          <button class="btn btn-secondary btn-sm" data-action="editar-usuario"   data-id="${u.id}">✏️</button>
-          <button class="btn btn-danger btn-sm"    data-action="eliminar-usuario" data-id="${u.id}">🗑</button>
+          <button class="btn btn-info btn-sm"      data-action="panel-usuario"    data-id="${(u.idUsuario ?? (u.idUsuario ?? u.id))}">🎛 Panel</button>
+          <button class="btn btn-secondary btn-sm" data-action="editar-usuario"   data-id="${(u.idUsuario ?? (u.idUsuario ?? u.id))}">✏️</button>
+          <button class="btn btn-danger btn-sm"    data-action="eliminar-usuario" data-id="${(u.idUsuario ?? (u.idUsuario ?? u.id))}">🗑</button>
         </div></td>
       </tr>`).join('')}
     </tbody>
@@ -72,9 +72,9 @@ export async function submitUsuario() {
 }
 
 function editarUsuario(id) {
-  const u = state.usuarios.find(x => x.id === id);
+  const u = state.usuarios.find(x => (x.idUsuario ?? (x.idUsuario ?? x.id)) === id);
   if (!u) return;
-  document.getElementById('usuario-id').value    = u.id;
+  document.getElementById('usuario-id').value    = (u.idUsuario ?? (u.idUsuario ?? u.id));
   document.getElementById('u-nombre').value      = u.nombre ?? '';
   document.getElementById('u-correo').value      = u.correoElectronico ?? '';
   document.getElementById('u-contrasena').value  = '';
@@ -104,11 +104,11 @@ export function resetUsuarioForm() {
 
 async function abrirUserPanel(id) {
   usuarioActivoId = id;
-  const u = state.usuarios.find(x => x.id === id) ?? { nombre: `#${id}` };
+  const u = state.usuarios.find(x => (x.idUsuario ?? (x.idUsuario ?? x.id)) === id) ?? { nombre: `#${id}` };
   document.getElementById('user-panel-title').textContent = `Panel de ${u.nombre}`;
   document.getElementById('usuario-panel').classList.remove('hidden');
 
-  renderChecks('u-generos-checks', state.generos, 'ug', g => g.id, g => g.nombreGenero);
+  renderChecks('u-generos-checks', state.generos, 'ug', g => (g.idGenero ?? (g.idGenero ?? g.id)), g => g.nombreGenero);
 
   try {
     const ids = await api(`/usuarios/${id}/generos`);
@@ -148,7 +148,7 @@ async function renderFavoritos(id) {
     el.innerHTML = favs.map(c =>
       `<div class="fav-row">
         <span>${escapeHtml(c.titulo)} <span class="badge badge-info">${escapeHtml(c.tipo)}</span></span>
-        <button class="btn btn-danger btn-sm" data-action="desmarcar-favorito" data-id="${c.id}">✕</button>
+        <button class="btn btn-danger btn-sm" data-action="desmarcar-favorito" data-id="${(c.idContenido ?? (c.idContenido ?? c.id))}">✕</button>
       </div>`
     ).join('');
   } catch (e) {
@@ -186,7 +186,7 @@ export function initFavoritosSelect() {
   fillSelect(
     'u-favorito-select',
     state.contenidos,
-    c => c.id,
+    c => (c.idContenido ?? (c.idContenido ?? c.id)),
     c => c.titulo,
     'Seleccionar obra...'
   );

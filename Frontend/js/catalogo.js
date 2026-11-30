@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // js/catalogo.js — Sección: Catálogo
 // ============================================================
 
@@ -85,12 +85,12 @@ export function initCatalogoSelects() {
   const selG = document.getElementById('f-genero');
   if (selG) {
     selG.innerHTML = '<option value="">Todos los géneros</option>' +
-      state.generos.map(g => `<option value="${g.id}">${escapeHtml(g.nombreGenero)}</option>`).join('');
+      state.generos.map(g => `<option value="${(g.idGenero ?? (g.idGenero ?? g.id))}">${escapeHtml(g.nombreGenero)}</option>`).join('');
   }
   // Directores
   const selD = document.getElementById('f-director');
   if (selD) {
     selD.innerHTML = '<option value="">Todos los directores</option>' +
-      state.directores.map(d => `<option value="${d.id}">${escapeHtml(d.nombreDirector)}</option>`).join('');
+      state.directores.map(d => `<option value="${(d.idDirector ?? (d.idDirector ?? d.id))}">${escapeHtml(d.nombreDirector)}</option>`).join('');
   }
 }

@@ -165,8 +165,8 @@ export async function demoTransaccionFallida() {
 
 /** Rellena checkboxes de géneros y directores en el formulario. */
 export function initContenidoChecks() {
-  renderChecks('c-generos-checks',    state.generos,    'cg', g => g.id, g => g.nombreGenero);
-  renderChecks('c-directores-checks', state.directores, 'cd', d => d.id, d => d.nombreDirector);
+  renderChecks('c-generos-checks',    state.generos,    'cg', g => g.idGenero ?? g.id, g => g.nombreGenero);
+  renderChecks('c-directores-checks', state.directores, 'cd', d => d.idDirector ?? d.id, d => d.nombreDirector);
 }
 
 /** Delegación de eventos para la tabla de contenidos. */

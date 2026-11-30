@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // js/directores.js — Sección: Directores (CRUD)
 // ============================================================
 
@@ -23,11 +23,11 @@ function tablaDirectores(data) {
     <thead><tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr></thead>
     <tbody>
       ${data.map(d => `<tr>
-        <td>${d.id}</td>
+        <td>${(d.idDirector ?? d.id)}</td>
         <td>${escapeHtml(d.nombreDirector)}</td>
         <td><div class="td-actions">
-          <button class="btn btn-secondary btn-sm" data-action="editar-director"   data-id="${d.id}" data-nombre="${escapeHtml(d.nombreDirector)}">✏️</button>
-          <button class="btn btn-danger btn-sm"    data-action="eliminar-director" data-id="${d.id}">🗑</button>
+          <button class="btn btn-secondary btn-sm" data-action="editar-director"   data-id="${(d.idDirector ?? d.id)}" data-nombre="${escapeHtml(d.nombreDirector)}">✏️</button>
+          <button class="btn btn-danger btn-sm"    data-action="eliminar-director" data-id="${(d.idDirector ?? d.id)}">🗑</button>
         </div></td>
       </tr>`).join('')}
     </tbody>

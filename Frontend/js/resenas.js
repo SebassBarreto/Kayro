@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // js/resenas.js — Sección: Reseñas (CRUD + estrellas interactivas)
 // ============================================================
 
@@ -31,7 +31,7 @@ function tablaResenas(data) {
         const u = findUsuario(r.idUsuario);
         const c = findContenido(r.idContenido);
         return `<tr>
-          <td>${r.id}</td>
+          <td>${(r.idResena ?? (r.idResena ?? r.id))}</td>
           <td>${escapeHtml(u?.nombre ?? r.idUsuario)}</td>
           <td>${escapeHtml(c?.titulo ?? r.idContenido)}</td>
           <td>${starsHtml(r.calificacion)}</td>
@@ -39,10 +39,10 @@ function tablaResenas(data) {
           <td><div class="td-actions">
             <button class="btn btn-secondary btn-sm"
               data-action="editar-resena"
-              data-id="${r.id}"
+              data-id="${(r.idResena ?? (r.idResena ?? r.id))}"
               data-cal="${r.calificacion}"
               data-com="${escapeHtml(r.comentario ?? '')}">✏️</button>
-            <button class="btn btn-danger btn-sm" data-action="eliminar-resena" data-id="${r.id}">🗑</button>
+            <button class="btn btn-danger btn-sm" data-action="eliminar-resena" data-id="${(r.idResena ?? (r.idResena ?? r.id))}">🗑</button>
           </div></td>
         </tr>`;
       }).join('')}
@@ -143,9 +143,9 @@ export function initStars() {
 // ---- Selects ----
 
 export function initResenaSelects() {
-  fillSelect('r-usuario',               state.usuarios,   u => u.id, u => u.nombre,  'Seleccionar usuario...');
-  fillSelect('r-contenido',             state.contenidos, c => c.id, c => c.titulo,  'Seleccionar contenido...');
-  fillSelect('filtro-resena-contenido', state.contenidos, c => c.id, c => c.titulo,  'Todas las reseñas');
+  fillSelect('r-usuario',               state.usuarios,   u => (u.idUsuario ?? (u.idUsuario ?? u.id)), u => u.nombre,  'Seleccionar usuario...');
+  fillSelect('r-contenido',             state.contenidos, c => (c.idContenido ?? (c.idContenido ?? c.id)), c => c.titulo,  'Seleccionar contenido...');
+  fillSelect('filtro-resena-contenido', state.contenidos, c => (c.idContenido ?? (c.idContenido ?? c.id)), c => c.titulo,  'Todas las reseñas');
 }
 
 // ---- Event delegation ----

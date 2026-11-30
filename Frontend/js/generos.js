@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // js/generos.js — Sección: Géneros (CRUD)
 // ============================================================
 
@@ -23,11 +23,11 @@ function tablaGeneros(data) {
     <thead><tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr></thead>
     <tbody>
       ${data.map(g => `<tr>
-        <td>${g.id}</td>
+        <td>${(g.idGenero ?? g.id)}</td>
         <td>${escapeHtml(g.nombreGenero)}</td>
         <td><div class="td-actions">
-          <button class="btn btn-secondary btn-sm" data-action="editar-genero"   data-id="${g.id}" data-nombre="${escapeHtml(g.nombreGenero)}">✏️</button>
-          <button class="btn btn-danger btn-sm"    data-action="eliminar-genero" data-id="${g.id}">🗑</button>
+          <button class="btn btn-secondary btn-sm" data-action="editar-genero"   data-id="${(g.idGenero ?? g.id)}" data-nombre="${escapeHtml(g.nombreGenero)}">✏️</button>
+          <button class="btn btn-danger btn-sm"    data-action="eliminar-genero" data-id="${(g.idGenero ?? g.id)}">🗑</button>
         </div></td>
       </tr>`).join('')}
     </tbody>
