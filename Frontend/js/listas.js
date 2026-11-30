@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // js/listas.js — Sección: Listas de Reproducción
 // ============================================================
 
@@ -28,13 +28,13 @@ function tablaListas(data) {
       ${data.map(l => {
         const u = findUsuario(l.idUsuario);
         return `<tr>
-          <td>${l.id}</td>
+          <td>${(l.idLista ?? (l.idLista ?? l.id))}</td>
           <td><strong>${escapeHtml(l.nombre)}</strong></td>
           <td>${escapeHtml(u?.nombre ?? l.idUsuario)}</td>
           <td><div class="synopsis-clip">${escapeHtml(l.descripcion) || '—'}</div></td>
           <td><div class="td-actions">
-            <button class="btn btn-info btn-sm"   data-action="ver-lista"     data-id="${l.id}" data-nombre="${escapeHtml(l.nombre)}">📂 Ver</button>
-            <button class="btn btn-danger btn-sm" data-action="eliminar-lista" data-id="${l.id}">🗑</button>
+            <button class="btn btn-info btn-sm"   data-action="ver-lista"     data-id="${(l.idLista ?? (l.idLista ?? l.id))}" data-nombre="${escapeHtml(l.nombre)}">📂 Ver</button>
+            <button class="btn btn-danger btn-sm" data-action="eliminar-lista" data-id="${(l.idLista ?? (l.idLista ?? l.id))}">🗑</button>
           </div></td>
         </tr>`;
       }).join('')}
@@ -138,8 +138,8 @@ async function quitarContenido(idContenido) {
 // ---- Selects ----
 
 export function initListasSelects() {
-  fillSelect('l-usuario',           state.usuarios,   u => u.id, u => u.nombre,  'Seleccionar usuario...');
-  fillSelect('lista-agregar-select', state.contenidos, c => c.id, c => c.titulo, 'Seleccionar obra...');
+  fillSelect('l-usuario',           state.usuarios,   u => (u.idUsuario ?? (u.idUsuario ?? u.id)), u => u.nombre,  'Seleccionar usuario...');
+  fillSelect('lista-agregar-select', state.contenidos, c => (c.idContenido ?? (c.idContenido ?? c.id)), c => c.titulo, 'Seleccionar obra...');
 }
 
 // ---- Event delegation ----

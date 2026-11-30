@@ -36,7 +36,7 @@ public class ContenidoRepository {
     }
 
     public List<Contenido> findAll() {
-        return jdbc.query("SELECT * FROM contenidos ORDER BY titulo", rowMapper);
+        return jdbc.query("SELECT * FROM contenidos ORDER BY id_contenido", rowMapper);
     }
 
     public Optional<Contenido> findById(int id) {
@@ -150,7 +150,7 @@ public class ContenidoRepository {
             sql.append(" AND c.anio_lanzamiento = :anio");
             params.addValue("anio", anio);
         }
-        sql.append(" ORDER BY c.titulo");
+        sql.append(" ORDER BY c.id_contenido");
         return namedJdbc.query(sql.toString(), params, rowMapper);
     }
 
