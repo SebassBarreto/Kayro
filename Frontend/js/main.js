@@ -43,19 +43,28 @@ const TAB_LOADERS = {
   reportes:   () => { /* carga manual via botones */ },
 };
 
+async function activarTab(tab, pushHistory = true) {
+  if (!TAB_LOADERS[tab]) tab = 'catalogo';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+
+  if (pushHistory && window.location.pathname !== `/${tab}`) {
+    history.pushState({ tab }, '', `/${tab}`);
+  }
+
+  // Refresca el estado antes de cargar el tab (mantiene datos frescos)
+  await refreshState();
+  if (TAB_LOADERS[tab]) TAB_LOADERS[tab]();
+}
+
 function initNav() {
   document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const tab = btn.dataset.tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(`tab-${tab}`).classList.add('active');
+    btn.addEventListener('click', () => activarTab(btn.dataset.tab, true));
+  });
 
-      // Refresca el estado antes de cargar el tab (mantiene datos frescos)
-      await refreshState();
-      if (TAB_LOADERS[tab]) TAB_LOADERS[tab]();
-    });
+  window.addEventListener('popstate', () => {
+    const tab = window.location.pathname.replace(/^\/+/, '') || 'catalogo';
+    activarTab(tab, false);
   });
 }
 
@@ -131,10 +140,9 @@ async function init() {
   initEventDelegation();
   initNav();
 
-  // Carga inicial: estado + tab Catálogo
-  await refreshState();
-  initCatalogoSelects();
-  await cargarTodosContenidos();
+  // Carga inicial: detecta ruta URL o usa Catálogo por defecto
+  const initialTab = window.location.pathname.replace(/^\/+/, '') || 'catalogo';
+  await activarTab(initialTab, initialTab === 'catalogo' && window.location.pathname === '/');
 }
 
 init();
